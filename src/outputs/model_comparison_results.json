@@ -1,0 +1,217 @@
+{
+  "model_a": {
+    "name": "TF-IDF Only (Baseline)",
+    "features": "2000 TF-IDF",
+    "f1_macro": 0.5684974231906331,
+    "classification_report": {
+      "Anxiety": {
+        "precision": 0.584931506849315,
+        "recall": 0.7324185248713551,
+        "f1-score": 0.6504188880426504,
+        "support": 583.0
+      },
+      "Bipolar": {
+        "precision": 0.5703839122486288,
+        "recall": 0.7222222222222222,
+        "f1-score": 0.637385086823289,
+        "support": 432.0
+      },
+      "Depression": {
+        "precision": 0.7096441464672512,
+        "recall": 0.595413241021203,
+        "f1-score": 0.6475294117647059,
+        "support": 2311.0
+      },
+      "Normal": {
+        "precision": 0.8558265582655826,
+        "recall": 0.6437015898899306,
+        "f1-score": 0.7347603536528617,
+        "support": 2453.0
+      },
+      "Personality disorder": {
+        "precision": 0.1875968992248062,
+        "recall": 0.6722222222222223,
+        "f1-score": 0.29333333333333333,
+        "support": 180.0
+      },
+      "Stress": {
+        "precision": 0.32676518883415434,
+        "recall": 0.4975,
+        "f1-score": 0.39444995044598613,
+        "support": 400.0
+      },
+      "Suicidal": {
+        "precision": 0.6132764920828259,
+        "recall": 0.630162703379224,
+        "f1-score": 0.6216049382716049,
+        "support": 1598.0
+      },
+      "accuracy": 0.6310167148422773,
+      "macro avg": {
+        "precision": 0.5497749577103663,
+        "recall": 0.6419486433723083,
+        "f1-score": 0.5684974231906331,
+        "support": 7957.0
+      },
+      "weighted avg": {
+        "precision": 0.6876009099206147,
+        "recall": 0.6310167148422773,
+        "f1-score": 0.6481408645056742,
+        "support": 7957.0
+      }
+    }
+  },
+  "model_b": {
+    "name": "TF-IDF + ALL Features",
+    "features": "2000 TF-IDF + 19 handcrafted",
+    "feature_list": [
+      "word_count",
+      "avg_word_length",
+      "vader_sentiment",
+      "punct_dotdotdot_count",
+      "punct_!!!_count",
+      "punct_qq_count",
+      "modal_ratio",
+      "negation_ratio",
+      "social_ratio",
+      "topic_0",
+      "topic_1",
+      "topic_2",
+      "topic_3",
+      "topic_4",
+      "topic_5",
+      "topic_6",
+      "topic_7",
+      "topic_8",
+      "topic_9"
+    ],
+    "f1_macro": 0.6300653597151956,
+    "classification_report": {
+      "Anxiety": {
+        "precision": 0.6299694189602446,
+        "recall": 0.7066895368782161,
+        "f1-score": 0.666127728375101,
+        "support": 583.0
+      },
+      "Bipolar": {
+        "precision": 0.615866388308977,
+        "recall": 0.6828703703703703,
+        "f1-score": 0.6476399560922064,
+        "support": 432.0
+      },
+      "Depression": {
+        "precision": 0.7053388090349076,
+        "recall": 0.5945478147987884,
+        "f1-score": 0.6452218830711435,
+        "support": 2311.0
+      },
+      "Normal": {
+        "precision": 0.8900083963056256,
+        "recall": 0.8642478597635548,
+        "f1-score": 0.8769389865563599,
+        "support": 2453.0
+      },
+      "Personality disorder": {
+        "precision": 0.3851132686084142,
+        "recall": 0.6611111111111111,
+        "f1-score": 0.48670756646216773,
+        "support": 180.0
+      },
+      "Stress": {
+        "precision": 0.40115163147792704,
+        "recall": 0.5225,
+        "f1-score": 0.45385450597176974,
+        "support": 400.0
+      },
+      "Suicidal": {
+        "precision": 0.6213942307692307,
+        "recall": 0.6470588235294118,
+        "f1-score": 0.6339668914776211,
+        "support": 1598.0
+      },
+      "accuracy": 0.699132839009677,
+      "macro avg": {
+        "precision": 0.6069774490664752,
+        "recall": 0.6684322166359218,
+        "f1-score": 0.6300653597151956,
+        "support": 7957.0
+      },
+      "weighted avg": {
+        "precision": 0.7124951685975351,
+        "recall": 0.699132839009677,
+        "f1-score": 0.7028528703541306,
+        "support": 7957.0
+      }
+    }
+  },
+  "model_c": {
+    "name": "TF-IDF + SELECTED Features (Novelty)",
+    "features": "2000 TF-IDF + 6 handcrafted",
+    "feature_list": [
+      "word_count",
+      "vader_sentiment",
+      "negation_ratio",
+      "topic_2",
+      "topic_4",
+      "topic_5"
+    ],
+    "f1_macro": 0.6068136531648626,
+    "classification_report": {
+      "Anxiety": {
+        "precision": 0.6093514328808446,
+        "recall": 0.692967409948542,
+        "f1-score": 0.6484751203852327,
+        "support": 583.0
+      },
+      "Bipolar": {
+        "precision": 0.623721881390593,
+        "recall": 0.7060185185185185,
+        "f1-score": 0.6623235613463626,
+        "support": 432.0
+      },
+      "Depression": {
+        "precision": 0.714509394572025,
+        "recall": 0.592384249242752,
+        "f1-score": 0.6477407144546958,
+        "support": 2311.0
+      },
+      "Normal": {
+        "precision": 0.8554371002132196,
+        "recall": 0.817774154097024,
+        "f1-score": 0.8361817423926635,
+        "support": 2453.0
+      },
+      "Personality disorder": {
+        "precision": 0.3032258064516129,
+        "recall": 0.5222222222222223,
+        "f1-score": 0.3836734693877551,
+        "support": 180.0
+      },
+      "Stress": {
+        "precision": 0.36971830985915494,
+        "recall": 0.525,
+        "f1-score": 0.43388429752066116,
+        "support": 400.0
+      },
+      "Suicidal": {
+        "precision": 0.6224489795918368,
+        "recall": 0.648936170212766,
+        "f1-score": 0.6354166666666666,
+        "support": 1598.0
+      },
+      "accuracy": 0.6817896192032173,
+      "macro avg": {
+        "precision": 0.5854875578513267,
+        "recall": 0.6436146748916892,
+        "f1-score": 0.6068136531648626,
+        "support": 7957.0
+      },
+      "weighted avg": {
+        "precision": 0.7001960028028092,
+        "recall": 0.6817896192032173,
+        "f1-score": 0.6874799743259542,
+        "support": 7957.0
+      }
+    }
+  }
+}

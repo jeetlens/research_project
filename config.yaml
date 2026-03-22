@@ -1,0 +1,210 @@
+# =======================================
+#   CONFIGURATION FILE - Mental Health Classification Project
+# =======================================
+
+# === DATA PATHS ===
+data:
+  dataset_path: "C:\\Users\\jeetr\\Desktop\\Project\\Research-project\\final-year-project(jeet)\\dataset\\Combined Data.csv"
+  text_column: "statement"
+  target_column: "status"
+
+# === OUTPUT PATHS ===
+output:
+  model_dir: "saved_models/"
+  outputs_dir: "outputs/"
+  shap_outputs_dir: "shap_outputs/"
+  confusion_matrix_path: "outputs/confusion_matrix.png"
+  shap_global_path: "shap_outputs/shap_global_importance.png"
+  shap_classwise_dir: "shap_outputs/classwise"
+
+# === DATA SPLIT CONFIGURATION ===
+split:
+  test_size: 0.15
+  validation_size: 0.176  # 0.176 * 0.85 ≈ 0.15
+  random_state: 42
+  stratify: true
+
+# === SMOTE CONFIGURATION ===
+smote:
+  enabled: true
+  k_neighbors: 5
+  random_state: 42
+
+# === TEXT PREPROCESSING ===
+preprocessing:
+  clean_text_column: "clean_text"
+  remove_urls: true
+  remove_mentions: true
+  lowercase: true
+  remove_punctuation: true
+  remove_stopwords: true
+
+# === FEATURE EXTRACTION ===
+features:
+  # TF-IDF Parameters
+  tfidf:
+    max_features: 2000
+    ngram_range: [1, 2]
+    min_df: 1
+    max_df: 1.0
+
+  # Handcrafted Features (new enhanced set)
+  extra_features:
+    - word_count
+    - vader_sentiment
+    - negation_ratio
+    - topic_2
+    - topic_4
+    - topic_5
+
+
+  # Legacy features (for backward compatibility)
+  legacy_features:
+    - word_count
+    - lexical_diversity
+    - first_person_ratio
+    - absolutist_ratio
+    - neg_emotion_ratio
+    - vader_sentiment
+
+
+# === ADVANCED LINGUISTIC FEATURES ===
+advanced_features:
+  include_emojis: false              # disable since dataset has none
+  include_punctuation_patterns: true
+  punctuation_patterns:
+    - "!!!"
+    - "..."
+    - "??"
+  include_char_ngrams: true          # still valuable for slang/spelling cues
+  char_ngram_range: [3, 5]
+  include_topic_features: true
+  n_topics: 10
+
+  # Lexicons for feature extraction
+  lexicons:
+    absolutist_words:
+      - absolutely
+      - always
+      - never
+      - nothing
+      - everything
+      - everyone
+      - nobody
+      - completely
+      - totally
+      - entirely
+
+    negative_emotion_words:
+      - sad
+      - depressed
+      - hopeless
+      - worthless
+      - miserable
+      - empty
+      - anxious
+      - worried
+      - afraid
+
+# === MODEL CONFIGURATION ===
+models:
+  # Model Selection
+  candidates:
+    - logistic_regression
+    - linear_svm
+
+  # Class Weights
+  class_weight: "balanced"
+
+  # Logistic Regression (optimized for large datasets)
+  logistic_regression:
+    C: [0.1, 1, 10]
+    max_iter: 500  # Reduced from 3000 (with scaling, converges faster)
+    solver: saga   # Changed from lbfgs - saga is faster for large datasets
+    n_jobs: -1
+    random_state: 42
+
+  # Linear SVM (optimized)
+  linear_svm:
+    C: [0.1, 1]
+    max_iter: 2000  # Reduced from 3000
+    dual: auto      # Added to suppress warning
+    random_state: 42
+
+  # Grid Search CV
+  grid_search:
+    cv_folds: 3
+    scoring: "f1_macro"
+    verbose: 2
+    n_jobs: -1
+
+# === EVALUATION CONFIGURATION ===
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+
+  # F1 Thresholds per class
+  f1_thresholds:
+    Suicidal: 0.63
+    default: 0.70
+
+  # Confusion Matrix
+  confusion_matrix:
+    figsize: [10, 8]
+    cmap: "Blues"
+    dpi: 300
+
+# === STATISTICAL VALIDATION ===
+statistics:
+  cross_validation_folds: 5
+  random_seed: 42
+  significance_test: "mcnemar"
+  report_std: true
+  calibration_curve: true
+
+
+# === SHAP CONFIGURATION ===
+shap:
+  enabled: true
+  sample_size: 600
+  explainer_type: "linear"  # linear, kernel, tree
+  feature_perturbation: "interventional"
+
+  # Visualization
+  plots:
+    global_importance: true
+    class_wise_importance: true
+    dependency_plots: true  # NEW: Enable dependency plots for feature interactions
+    dpi: 300
+
+# === INFERENCE CONFIGURATION ===
+inference:
+  batch_size: 32
+  confidence_threshold: 0.5
+  top_k_predictions: 3
+
+# === EXPERIMENT TRACKING ===
+experiment:
+  name: "mental_health_classification"
+  version: "1.0"
+  seed: 42
+  verbose: true
+
+# === GPU CONFIGURATION ===
+gpu:
+  enabled: true
+  framework: "torch"       # torch or rapids
+  device: "cuda:0"
+  mixed_precision: true
+
+
+# === PERFORMANCE OPTIMIZATION ===
+performance:
+  use_random_search: true
+  random_search_iter: 5
+  n_jobs: -1
+  memory_limit_gb: 8
+  batch_eval_size: 512

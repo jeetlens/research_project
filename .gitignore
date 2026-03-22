@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Data and Large Artifacts
+outputs/lda_features.pkl
+outputs/lda_metadata.pkl
+src/saved_models/*.pkl
+src/saved_models/artifacts.pkl
+src/saved_models/logistic_model.pkl
+src/saved_models/scaler.pkl
+src/saved_models/svm_model.pkl
+src/saved_models/vectorizer.pkl
+
+# User-specific / Local Configs
+.env
+.vscode/
+.idea/
+
+# Visualizations and Reports
+shap_outputs/
+outputs/*.png
+outputs/*.csv
+src/error_analysis/outputs/
+results.txt
+
+# Data and Large Artifacts
+outputs/lda_features.pkl
+outputs/lda_metadata.pkl
+src/saved_models/*.pkl
+
+# User-specific / Local Configs
+.env
+.vscode/
+.idea/
+
+# Visualizations and Reports
+shap_outputs/
+outputs/*.png
+outputs/*.csv
